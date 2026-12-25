@@ -5,3 +5,4 @@ langchain-google-genai
 arxiv
 youtube-search 
 langchain-experimental
+langchain-core
