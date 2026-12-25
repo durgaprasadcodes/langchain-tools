@@ -82,6 +82,5 @@ flowchart LR
 
 Move to **LangGraph** to manage state, conditional routing, persistence, interrupts, and production human-in-the-loop workflows.
 
-TavilyCrawl	Crawl webpages and extract content
 TavilyResearch	Conduct comprehensive research
 TavilyGetResearch	Retrieve completed research results
