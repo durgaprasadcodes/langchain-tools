@@ -1,17 +1,18 @@
-import ast
-from time import perf_counter
-from langchain_community.tools import YouTubeSearchTool
+import requests
+import os
+from dotenv import load_dotenv
 
-st = perf_counter()
-# Initialize the tool
-youtube_tool = YouTubeSearchTool()
+load_dotenv(override=True)
 
-# Search YouTube
-result = youtube_tool.invoke({"query": "LangGraph tutorial,5"})
+url = "https://api.openweathermap.org/data/2.5/weather"
 
-urls = ast.literal_eval(result)
+params = {
+    "q": "Hyderabad,IN",
+    "appid": os.getenv("OPENWEATHERMAP_API_KEY"),
+    "units": "metric",
+}
 
-for url in urls:
-    print(url)
+response = requests.get(url, params=params)
 
-print(st - perf_counter())
+print("Status:", response.status_code)
+print(response.json())
