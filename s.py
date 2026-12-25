@@ -1,10 +1,17 @@
-from dotenv import load_dotenv
-from langchain_tavily import TavilyExtract
+import ast
+from time import perf_counter
+from langchain_community.tools import YouTubeSearchTool
 
-load_dotenv()
+st = perf_counter()
+# Initialize the tool
+youtube_tool = YouTubeSearchTool()
 
-extract_tool = TavilyExtract(extract_depth="advanced")
+# Search YouTube
+result = youtube_tool.invoke({"query": "LangGraph tutorial,5"})
 
-result = extract_tool.invoke({"urls": ["https://durgaprasadcodes.vercel.app"]})
+urls = ast.literal_eval(result)
 
-print(result)
+for url in urls:
+    print(url)
+
+print(st - perf_counter())
