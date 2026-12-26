@@ -4,6 +4,9 @@ youtube-search
 langchain-tavily 
 langchain-experimental
 
+playwright
+beautifulsoup4 
+lxml
 
 python-dotenv
 langchain-core
